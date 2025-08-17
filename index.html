@@ -1,0 +1,87 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Frontend Project</title>
+        <link rel="stylesheet" href="style.css"> <!-- Link to your CSS file -->
+    </head>
+    <body>
+        <div class="card">
+            <div class="search">
+                <input type="text" placeholder="Enter city name" spellcheck="false">
+                <button>
+                    <img src="image/search.png">
+                </button>
+            </div>
+            <div class="weather">
+                <img src="image/rain.png" class="weather-icon">
+                <h1 class="temp">22°c</h1>
+                <h2 class="city">New York</h2>
+                <div class="details">
+                    <div class="col">
+                        <img src="image/humidity.png" >
+                        <div>
+                            <p class="humidity">50%</p>
+                            <p>Humidity</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <img src="image/wind.png" >
+                        <div>
+                            <p class="wind">15 km/h</p>
+                            <p>Wind Speed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            const apikey ="";
+            const apiUrl ="https://api.open-meteo.com/v1/forecast?latitude=19.9973&longitude=73.791&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=auto";
+            const searchBox = document.querySelector(".search input");
+            const searchBtn = document.querySelector(".search button");
+            async function checkWeather(city){
+                try{
+                    const response = await fetch(apiUrl + city);
+                    if(!response.ok){
+                        throw new Error(`HTTP error! status: ${response.status}`);
+
+                    }
+                    var data = await response.json();
+                    console.log(data);
+                    document.querySelector(".city").innerHTML = "Nashik";
+
+                    if (data.hourly && data.hourly.temperature_2m && data.hourly.temperature_2m.length > 0) {
+                    document.querySelector(".temp").innerHTML = data.hourly.temperature_2m[0] + "°c"; // [0] to get the first hour's data
+                    } else {
+                    document.querySelector(".temp").innerHTML = "N/A";
+                    }
+
+                     if (data.hourly && data.hourly.wind_speed_10m && data.hourly.wind_speed_10m.length > 0) {
+                    document.querySelector(".wind").innerHTML = data.hourly.wind_speed_10m[0] + " km/h"; // [0] to get the first hour's data
+                    } else {
+                    document.querySelector(".wind").innerHTML = "N/A";
+                   }
+
+                    if (data.hourly && data.hourly.wind_speed_10m && data.hourly.wind_speed_10m.length > 0) {
+                    document.querySelector(".wind").innerHTML = data.hourly.wind_speed_10m[0] + " km/h"; // [0] to get the first hour's data
+                    } else {
+                    document.querySelector(".wind").innerHTML = "N/A";
+                    }
+                } catch (error) {
+                console.error("Error fetching weather data:", error);
+                document.querySelector(".city").innerHTML = "Error!";
+                document.querySelector(".temp").innerHTML = "N/A";
+                document.querySelector(".humidity").innerHTML = "N/A";
+                document.querySelector(".wind").innerHTML = "N/A";
+                }
+                
+            }
+            searchBtn.addEventListener("click", () =>{
+                checkWeather(searchBox.value);
+            })
+            
+        </script>
+    </body>
+    </html>
